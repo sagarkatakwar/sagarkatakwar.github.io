@@ -1,15 +1,22 @@
 # Portfolio site
 
-My project page, at https://sagarkatakwar.github.io. It is plain HTML, CSS and JavaScript, with nothing to install or build.
+My portfolio, at https://sagarkatakwar.github.io. It is plain HTML, CSS and JavaScript, with nothing to install or build.
+
+The page is drawn as the route of my college bus, and each section is a stop. The map at the top runs the same Kalman filter as [the bus app](https://github.com/sagarkatakwar/college-bus-tracker), moved from Dart to JavaScript, on a simulated bus. Cut the GPS to see it work.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | All the text and links |
+| `index.html` | The home page |
+| `work/` | One case study for each project |
 | `style.css` | Layout and colours, light and dark |
-| `signal.js` | The sensor plot and its Kalman filter |
-| `figures/` | One pipeline figure for each project, copied from `docs/pipeline.svg` in its repo |
+| `site.js` | Theme, project filter, previews, the jump menu and the weather chart |
+| `bus.js` | The map, the simulated bus and its filter |
+| `figures/` | Pipeline figures, copied from `docs/pipeline.svg` in each project |
+| `images/` | Previews, screenshots and the picture shown when the site is shared |
+
+The header, jump menu and footer are repeated in all five pages, so a change to one of them has to be made in each.
 
 ## See it on your computer
 
@@ -19,11 +26,10 @@ python -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Put it online with GitHub Pages
+## Publishing
 
-1. Create a public repo named exactly `sagarkatakwar.github.io`. GitHub uses that name for the main address of an account.
-2. Push these files to the `main` branch, with `index.html` at the top level and not inside a folder.
-3. In the repo, open Settings, then Pages. Under "Build and deployment", choose "Deploy from a branch", then `main` and `/ (root)`, and save.
-4. Wait a minute or two and open https://sagarkatakwar.github.io.
+GitHub Pages serves the `main` branch from the top folder, so every push to `main` updates the site.
 
-After that, every push to `main` updates the site.
+## Credits
+
+Road data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Weather data by [Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The font is [Overpass](https://github.com/RedHatOfficial/Overpass), loaded from Google Fonts.

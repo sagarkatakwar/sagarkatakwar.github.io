@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>London temperature forecast, by Sagar Katakwar</title>
+  <meta name="description" content="How far ahead can a small model predict the temperature? Case study by Sagar Katakwar.">
+  <link rel="canonical" href="https://sagarkatakwar.github.io/work/weather.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="London temperature forecast, by Sagar Katakwar">
+  <meta property="og:description" content="How far ahead can a small model predict the temperature? Case study by Sagar Katakwar.">
+  <meta property="og:url" content="https://sagarkatakwar.github.io/work/weather.html">
+  <meta property="og:image" content="https://sagarkatakwar.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sagar Katakwar. I build sensor systems that keep working when the signal drops.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap">
+      <b><a href="../index.html">Sagar Katakwar</a></b>
+      <nav aria-label="Main">
+        <a href="../index.html#projects">Projects</a><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button type="button" id="jump-open" aria-haspopup="dialog" hidden>Jump to<kbd>Ctrl K</kbd></button>
+        <button type="button" id="theme" hidden>Dark</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="case-top" aria-label="Summary">
+      <a class="back" href="../index.html#projects">All projects</a>
+      <h1 style="view-transition-name:weather">London temperature forecast</h1>
+      <p>How many days ahead can a small model be trusted? For London, nearly three.</p>
+      <div class="links"><a class="button main" href="https://sagarkatakwar.github.io/london-weather-prediction/">View results</a><a class="button" href="https://github.com/sagarkatakwar/london-weather-prediction">Read the code</a></div>
+    </section>
+    <div>
+      <section class="stop"><h2>Problem</h2><p>It's easy to make a forecast that looks good and hard to show that it is good. The first version of this project scored almost perfectly, because the answer had slipped into its inputs.</p></section>
+      <section class="stop"><h2>My role</h2><p>The first version was a team hackathon project in January 2025. The forecast described here came later, after I found that mistake.</p></section>
+      <section class="stop"><h2>Solution</h2>
+        <ol class="steps"><li>Collect ten years of hourly weather for one place.</li><li>Describe the weather now by how unusual it is for that date and hour.</li><li>Train 40 small models, one for each time from 3 hours to 5 days ahead.</li><li>Test them on 2023 and 2024, two years they never saw, against simple rules anyone could use.</li></ol>
+        <figure class="plate"><div class="sheet" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens"><img src="../figures/weather.svg" width="960" height="470" loading="lazy" alt="Pipeline: temperature, pressure, wind, humidity and cloud, and the date become 22 columns. 40 gradient boosting models predict the difference from the usual temperature, which is added back to give the forecast."></div><figcaption>How one forecast is made, with real London data in the small plots.</figcaption></figure>
+      </section>
+      <section class="stop"><h2>Result</h2><p><strong class="big">1.71 °C off</strong></p><p>That is the average error for the same hour tomorrow. The best simple rule I tried is off by 1.87 °C. My model stays clearly ahead up to 69 hours, and after that the lead is too small to trust.</p><p>It is worst when a weather front arrives, because it only knows about one place.</p>
+        <figure class="chart" id="chart"><p class="legend" aria-hidden="true"><span>My model</span><span>Simple rule</span></p><svg viewBox="0 0 790 296" role="application" tabindex="0" aria-label="Average error by time ahead, for my model and the best simple rule. Use the left and right arrow keys to read values."><path class="grid" d="M44 262.0H644"/><text x="36" y="267.0" text-anchor="end">0°</text><path class="grid" d="M44 182.0H644"/><text x="36" y="187.0" text-anchor="end">1°</text><path class="grid" d="M44 102.0H644"/><text x="36" y="107.0" text-anchor="end">2°</text><path class="grid" d="M44 22.0H644"/><text x="36" y="27.0" text-anchor="end">3°</text><text x="164.0" y="286" text-anchor="middle">1 day</text><text x="284.0" y="286" text-anchor="middle">2 days</text><text x="404.0" y="286" text-anchor="middle">3 days</text><text x="524.0" y="286" text-anchor="middle">4 days</text><text x="644.0" y="286" text-anchor="middle">5 days</text><path class="rule" d="M59.0 190.8L74.0 151.6L89.0 130.0L104.0 118.8L119.0 115.6L134.0 114.8L149.0 114.8L164.0 112.4L179.0 104.4L194.0 96.4L209.0 91.6L224.0 87.6L239.0 86.0L254.0 85.2L269.0 84.4L284.0 83.6L299.0 81.2L314.0 79.6L329.0 77.2L344.0 76.4L359.0 75.6L374.0 75.6L389.0 75.6L404.0 75.6L419.0 74.8L434.0 74.0L449.0 72.4L464.0 71.6L479.0 71.6L494.0 71.6L509.0 71.6L524.0 71.6L539.0 70.8L554.0 70.0L569.0 69.2L584.0 68.4L599.0 68.4L614.0 68.4L629.0 68.4L644.0 69.2"/><path class="mine" d="M59.0 210.0L74.0 180.4L89.0 162.8L104.0 150.0L119.0 141.2L134.0 134.8L149.0 130.0L164.0 125.2L179.0 118.8L194.0 113.2L209.0 109.2L224.0 105.2L239.0 102.0L254.0 98.8L269.0 96.4L284.0 94.0L299.0 90.8L314.0 86.8L329.0 85.2L344.0 85.2L359.0 82.8L374.0 80.4L389.0 80.4L404.0 78.8L419.0 78.8L434.0 77.2L449.0 76.4L464.0 76.4L479.0 77.2L494.0 76.4L509.0 74.8L524.0 74.0L539.0 73.2L554.0 72.4L569.0 72.4L584.0 72.4L599.0 72.4L614.0 72.4L629.0 71.6L644.0 71.6"/><text class="end" x="652" y="62.2">Simple rule</text><text class="end name-mine" x="652" y="88.6">My model</text><g class="hover" style="display:none"><line class="hair" y1="22" y2="262"/><circle class="dot-rule" r="5"/><circle class="dot-mine" r="5"/></g></svg><figcaption aria-live="polite">Average error in °C on 2023 and 2024. Lower is better. Point at the chart, or tap it, to read the values.</figcaption></figure>
+        <script type="application/json" id="chart-data">{"hours":[3,6,9,12,15,18,21,24,27,30,33,36,39,42,45,48,51,54,57,60,63,66,69,72,75,78,81,84,87,90,93,96,99,102,105,108,111,114,117,120],"mine":[0.65,1.02,1.24,1.4,1.51,1.59,1.65,1.71,1.79,1.86,1.91,1.96,2.0,2.04,2.07,2.1,2.14,2.19,2.21,2.21,2.24,2.27,2.27,2.29,2.29,2.31,2.32,2.32,2.31,2.32,2.34,2.35,2.36,2.37,2.37,2.37,2.37,2.37,2.38,2.38],"rule":[0.89,1.38,1.65,1.79,1.83,1.84,1.84,1.87,1.97,2.07,2.13,2.18,2.2,2.21,2.22,2.23,2.26,2.28,2.31,2.32,2.33,2.33,2.33,2.33,2.34,2.35,2.37,2.38,2.38,2.38,2.38,2.38,2.39,2.4,2.41,2.42,2.42,2.42,2.42,2.41],"x":[59.0,74.0,89.0,104.0,119.0,134.0,149.0,164.0,179.0,194.0,209.0,224.0,239.0,254.0,269.0,284.0,299.0,314.0,329.0,344.0,359.0,374.0,389.0,404.0,419.0,434.0,449.0,464.0,479.0,494.0,509.0,524.0,539.0,554.0,569.0,584.0,599.0,614.0,629.0,644.0],"yMine":[210.0,180.4,162.8,150.0,141.2,134.8,130.0,125.2,118.8,113.2,109.2,105.2,102.0,98.8,96.4,94.0,90.8,86.8,85.2,85.2,82.8,80.4,80.4,78.8,78.8,77.2,76.4,76.4,77.2,76.4,74.8,74.0,73.2,72.4,72.4,72.4,72.4,72.4,71.6,71.6],"yRule":[190.8,151.6,130.0,118.8,115.6,114.8,114.8,112.4,104.4,96.4,91.6,87.6,86.0,85.2,84.4,83.6,81.2,79.6,77.2,76.4,75.6,75.6,75.6,75.6,74.8,74.0,72.4,71.6,71.6,71.6,71.6,71.6,70.8,70.0,69.2,68.4,68.4,68.4,68.4,69.2]}</script>
+      </section>
+      <section class="stop"><h2>Next stop</h2><p><a href="lab.html">Lab temperature monitor</a></p></section>
+    </div>
+  </main>
+
+  <footer><div class="wrap">Demos use simulated data unless they say otherwise. Bus route from OpenStreetMap contributors.</div></footer>
+  <dialog id="jump" aria-label="Jump to">
+    <input id="jump-box" type="text" role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list" aria-label="Search this site" placeholder="Where to?" autocomplete="off" spellcheck="false">
+    <ul id="jump-list" role="listbox" aria-label="Places"></ul>
+    <p id="jump-none" role="status" hidden>Nothing here by that name.</p>
+  </dialog>
+  <script type="application/json" id="places">[["Projects", "Section", "#projects"], ["About me", "Section", "#about"], ["Skills", "Section", "#skills"], ["Experience", "Section", "#experience"], ["Contact", "Section", "#contact"], ["College bus tracker", "Case study", "work/bus.html"], ["London temperature forecast", "Case study", "work/weather.html"], ["Lab temperature monitor", "Case study", "work/lab.html"], ["Soil and light dashboard", "Case study", "work/soil.html"], ["College bus tracker", "Demo", "https://sagarkatakwar.github.io/college-bus-tracker/"], ["London temperature forecast", "Results", "https://sagarkatakwar.github.io/london-weather-prediction/"], ["Lab temperature monitor", "Demo", "https://sagarkatakwar.github.io/lab-temperature-monitor/"], ["Soil and light dashboard", "Demo", "https://sagarkatakwar.github.io/soil-light-monitor/"], ["College bus tracker", "Code", "https://github.com/sagarkatakwar/college-bus-tracker"], ["London temperature forecast", "Code", "https://github.com/sagarkatakwar/london-weather-prediction"], ["Lab temperature monitor", "Code", "https://github.com/sagarkatakwar/lab-temperature-monitor"], ["Soil and light dashboard", "Code", "https://github.com/sagarkatakwar/soil-light-monitor"], ["LinkedIn", "Link", "https://www.linkedin.com/in/sagarkatakwar"], ["GitHub", "Link", "https://github.com/sagarkatakwar"], ["Email me", "Contact", "mailto:sagarskatakwar@gmail.com"]]</script>
+</body>
+</html>

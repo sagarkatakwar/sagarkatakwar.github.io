@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab temperature monitor, by Sagar Katakwar</title>
+  <meta name="description" content="A lab alarm that warns once and at the right time. Case study by Sagar Katakwar.">
+  <link rel="canonical" href="https://sagarkatakwar.github.io/work/lab.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lab temperature monitor, by Sagar Katakwar">
+  <meta property="og:description" content="A lab alarm that warns once and at the right time. Case study by Sagar Katakwar.">
+  <meta property="og:url" content="https://sagarkatakwar.github.io/work/lab.html">
+  <meta property="og:image" content="https://sagarkatakwar.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sagar Katakwar. I build sensor systems that keep working when the signal drops.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap">
+      <b><a href="../index.html">Sagar Katakwar</a></b>
+      <nav aria-label="Main">
+        <a href="../index.html#projects">Projects</a><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button type="button" id="jump-open" aria-haspopup="dialog" hidden>Jump to<kbd>Ctrl K</kbd></button>
+        <button type="button" id="theme" hidden>Dark</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="case-top" aria-label="Summary">
+      <a class="back" href="../index.html#projects">All projects</a>
+      <h1 style="view-transition-name:lab">Lab temperature monitor</h1>
+      <p>It warns people when a lab overheats, once, and through three channels.</p>
+      <div class="links"><a class="button main" href="https://sagarkatakwar.github.io/lab-temperature-monitor/">Open live demo</a><a class="button" href="https://github.com/sagarkatakwar/lab-temperature-monitor">Read the code</a></div>
+    </section>
+    <div>
+      <section class="stop"><h2>Problem</h2><p>If the air conditioner fails while nobody is in the lab, the equipment heats up unnoticed. An alarm that repeats itself is not much better, because people learn to ignore it.</p></section>
+      <section class="stop"><h2>My role</h2><p>I designed the sensor node, with app alerts, SMS and a buzzer. The original code isn't online, so I made a simulation of it that anyone can try.</p></section>
+      <section class="stop"><h2>Solution</h2>
+        <ol class="steps"><li>Read the temperature every minute.</li><li>Alert once when it passes the limit, by app, SMS and buzzer.</li><li>Stay quiet until the lab has cooled half a degree below the limit.</li><li>Follow the last ten minutes forward, to say how long is left before the limit.</li></ol>
+        <figure class="plate"><div class="sheet" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens"><img src="../figures/lab.svg" width="960" height="410" loading="lazy" alt="Pipeline: outside air, equipment and an air conditioner drive a simulated room. Its readings go to an alert rule and a time-to-limit estimate, which drive the alert cards and the live chart."></div><figcaption>What the simulation does, from the room to the alert.</figcaption></figure>
+      </section>
+      <section class="stop"><h2>Result</h2><p><strong class="big">42 minutes</strong></p><p>That is the usual time from the air conditioner failing to the alert, over 2,000 simulated days. The alert never repeated. Without the half degree of patience, it would have repeated on 9.2% of those days.</p><p>These numbers describe the simulation. I haven't compared it with the real node.</p>
+        <figure class="shots"><div><img src="../images/lab-demo.webp" width="1183" height="750" style="width:760px" loading="lazy" alt="The demo with the current temperature, a chart of the last six hours and three alert channels."></div><figcaption>The live demo, shortly after the air conditioner was switched off.</figcaption></figure>
+      </section>
+      <section class="stop"><h2>Next stop</h2><p><a href="soil.html">Soil and light dashboard</a></p></section>
+    </div>
+  </main>
+
+  <footer><div class="wrap">Demos use simulated data unless they say otherwise. Bus route from OpenStreetMap contributors.</div></footer>
+  <dialog id="jump" aria-label="Jump to">
+    <input id="jump-box" type="text" role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list" aria-label="Search this site" placeholder="Where to?" autocomplete="off" spellcheck="false">
+    <ul id="jump-list" role="listbox" aria-label="Places"></ul>
+    <p id="jump-none" role="status" hidden>Nothing here by that name.</p>
+  </dialog>
+  <script type="application/json" id="places">[["Projects", "Section", "#projects"], ["About me", "Section", "#about"], ["Skills", "Section", "#skills"], ["Experience", "Section", "#experience"], ["Contact", "Section", "#contact"], ["College bus tracker", "Case study", "work/bus.html"], ["London temperature forecast", "Case study", "work/weather.html"], ["Lab temperature monitor", "Case study", "work/lab.html"], ["Soil and light dashboard", "Case study", "work/soil.html"], ["College bus tracker", "Demo", "https://sagarkatakwar.github.io/college-bus-tracker/"], ["London temperature forecast", "Results", "https://sagarkatakwar.github.io/london-weather-prediction/"], ["Lab temperature monitor", "Demo", "https://sagarkatakwar.github.io/lab-temperature-monitor/"], ["Soil and light dashboard", "Demo", "https://sagarkatakwar.github.io/soil-light-monitor/"], ["College bus tracker", "Code", "https://github.com/sagarkatakwar/college-bus-tracker"], ["London temperature forecast", "Code", "https://github.com/sagarkatakwar/london-weather-prediction"], ["Lab temperature monitor", "Code", "https://github.com/sagarkatakwar/lab-temperature-monitor"], ["Soil and light dashboard", "Code", "https://github.com/sagarkatakwar/soil-light-monitor"], ["LinkedIn", "Link", "https://www.linkedin.com/in/sagarkatakwar"], ["GitHub", "Link", "https://github.com/sagarkatakwar"], ["Email me", "Contact", "mailto:sagarskatakwar@gmail.com"]]</script>
+</body>
+</html>
