@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sagar Katakwar</title>
+  <meta name="description" content="MS by Research student in ECE at IIIT Hyderabad, working on computer vision, sensor fusion and IoT.">
+  <meta property="og:title" content="Sagar Katakwar">
+  <meta property="og:description" content="Sensor hardware, and the software that makes sense of its data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sagarkatakwar.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="signal.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap"><b>Sagar Katakwar</b>
+      <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro">
+      <h1>Sagar Katakwar</h1>
+      <p>I'm an MS by Research student in ECE at IIIT Hyderabad, working on computer vision, sensor fusion and IoT. I build sensor hardware and the software that makes sense of its data.</p>
+      <div class="links"><a class="button main" href="#projects">See projects</a><a class="button" href="https://github.com/sagarkatakwar">GitHub</a><a class="button" href="https://www.linkedin.com/in/sagarkatakwar">LinkedIn</a></div>
+    </section>
+
+    <div class="signal" role="region" aria-labelledby="signal-title">
+      <h2 id="signal-title">What if the sensor goes quiet?</h2>
+      <p>Drag across the plot to hide the sensor. A Kalman filter keeps estimating, and the shaded range shows how unsure it is.</p>
+      <ul class="key">
+        <li><svg width="22" height="12" aria-hidden="true"><circle class="reading" cx="6" cy="6" r="2.4"/><circle class="reading" cx="16" cy="6" r="2.4"/></svg>Sensor readings</li>
+        <li><svg width="22" height="12" aria-hidden="true"><path class="estimate" d="M0 6H22"/></svg>Estimate</li>
+        <li><svg width="22" height="12" aria-hidden="true"><rect class="band" width="22" height="12"/></svg>Where it should be, about 95% of the time</li>
+        <li><svg width="22" height="12" aria-hidden="true"><path class="real" d="M0 6H22"/></svg>Real signal, which the filter never sees</li>
+      </ul>
+      <div class="plot-box"><div id="plot"></div><div id="tip" hidden></div></div>
+      <div class="controls">
+        <label>Hide from <output id="from-value"></output><input id="from" type="range" min="0" max="30" step="0.1"></label>
+        <label>For how long <output id="size-value"></output><input id="size" type="range" min="0" max="20" step="0.1"></label>
+        <button class="button" id="another" type="button">New signal</button>
+      </div>
+      <p id="result" aria-live="polite"></p>
+      <p class="note">Simulated signal. The same idea keeps the bus moving on the map in my <a href="#bus">bus tracker</a>.</p>
+      <noscript><p>This plot needs JavaScript. Everything else on the page works without it.</p></noscript>
+    </div>
+
+    <section id="now">
+      <h2>Current work</h2>
+      <p class="now">Currently working on a bridge health monitoring project.</p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <article class="project" id="bus">
+        <div class="top"><h3>College bus tracker</h3><span>ESP32, GPS, GSM and a Flutter app</span></div>
+        <dl class="facts">
+          <div><dt>Problem</dt><dd>Knowing where the college bus is and when it will arrive. When the bus lost GPS, the old app kept showing the last point as if the bus had stopped there.</dd></div>
+          <div><dt>Approach</dt><dd>I built GPS hardware for the bus and a phone app. A Kalman filter now follows the bus along its route when GPS drops, and stops guessing after five minutes.</dd></div>
+          <div><dt>Result</dt><dd><span class="big">89 m off</span>after 60 s without GPS, in a typical gap on a simulated ride. I haven't measured it on real rides yet.</dd></div>
+        </dl>
+        <figure>
+          <div class="scroll" tabindex="0" role="group" aria-label="Figure 1, scrolls sideways on small screens"><img src="figures/bus.svg" width="960" height="430" loading="lazy" alt="Pipeline: GPS is matched to the bus route, phone motion becomes standing or moving, and a Kalman filter combines them into a position on the map with a circle of uncertainty."></div>
+          <figcaption>Figure 1. How the app follows the bus when GPS drops out. The circle covers two standard deviations, and the gap shown is a typical one from a simulated ride, off by 89 m. The live demo runs without the motion input.</figcaption>
+        </figure>
+        <div class="links"><a class="button main" href="https://sagarkatakwar.github.io/college-bus-tracker/">Open live demo</a><a class="button" href="https://github.com/sagarkatakwar/college-bus-tracker">View code</a></div>
+      </article>
+      <article class="project" id="weather">
+        <div class="top"><h3>London temperature forecast</h3><span>Python and scikit-learn, grew out of a team hackathon project</span></div>
+        <dl class="facts">
+          <div><dt>Problem</dt><dd>How far ahead can a small model predict the temperature, using only what one weather station could measure?</dd></div>
+          <div><dt>Approach</dt><dd>40 gradient boosting models, one for each time ahead, trained on 2015 to 2022. I tested them on 2023 and 2024 against simple rules.</dd></div>
+          <div><dt>Result</dt><dd><span class="big">1.71 °C off</span>on average a day ahead, against 1.87 °C for the best simple rule. The lead is clear up to 69 hours, then too small to trust.</dd></div>
+        </dl>
+        <figure>
+          <div class="scroll" tabindex="0" role="group" aria-label="Figure 2, scrolls sideways on small screens"><img src="figures/weather.svg" width="960" height="470" loading="lazy" alt="Pipeline: temperature, pressure, wind, humidity and cloud, and the date become 22 columns. 40 gradient boosting models predict the difference from the usual temperature, which is added back to give the forecast."></div>
+          <figcaption>Figure 2. How a forecast is made. The models only learn how far the temperature will be from usual for that date and hour, and the usual value is added back at the end. The small plots are one week of real data and one test forecast with typical error.</figcaption>
+        </figure>
+        <div class="links"><a class="button main" href="https://sagarkatakwar.github.io/london-weather-prediction/">View results</a><a class="button" href="https://github.com/sagarkatakwar/london-weather-prediction">View code</a></div>
+      </article>
+      <article class="project" id="lab">
+        <div class="top"><h3>Lab temperature monitor</h3><span>ESP32 and a DHT sensor, shown as a simulation</span></div>
+        <dl class="facts">
+          <div><dt>Problem</dt><dd>A lab can overheat when nobody is watching, for example when the air conditioner fails.</dd></div>
+          <div><dt>Approach</dt><dd>I designed a node that sends app and SMS alerts and sounds a buzzer. The original code isn't online, so this is a new simulation of it.</dd></div>
+          <div><dt>Result</dt><dd><span class="big">One alert, no repeats</span>In the demo, the alert resets only after the lab has cooled by half a degree, so a noisy reading near the limit can't repeat it.</dd></div>
+        </dl>
+        <figure>
+          <div class="scroll" tabindex="0" role="group" aria-label="Figure 3, scrolls sideways on small screens"><img src="figures/lab.svg" width="960" height="410" loading="lazy" alt="Pipeline: outside air, equipment and an air conditioner drive a simulated room. Its readings go to an alert rule and a time-to-limit estimate, which drive the alert cards and the live chart."></div>
+          <figcaption>Figure 3. What the simulation does. The gap between the 28 °C alert and the 27.5 °C reset stops a noisy reading from repeating the same alert.</figcaption>
+        </figure>
+        <div class="links"><a class="button main" href="https://sagarkatakwar.github.io/lab-temperature-monitor/">Open live demo</a><a class="button" href="https://github.com/sagarkatakwar/lab-temperature-monitor">View code</a></div>
+      </article>
+      <article class="project" id="soil">
+        <div class="top"><h3>Soil and light dashboard</h3><span>ESP32 and ThingSpeak, a team hackathon project from April 2025</span></div>
+        <dl class="facts">
+          <div><dt>Problem</dt><dd>It is easy to give a plant too much water or too much light without noticing.</dd></div>
+          <div><dt>Approach</dt><dd>An ESP32 reads a soil probe and a light sensor. A web page charts the readings, warns, and estimates the water wasted.</dd></div>
+          <div><dt>Result</dt><dd><span class="big">A 1000× error, fixed</span>The first version mixed up litres and cubic metres in its CO<sub>2</sub> estimate. I found that and corrected it. I have no accuracy numbers for the sensors.</dd></div>
+        </dl>
+        <figure>
+          <div class="scroll" tabindex="0" role="group" aria-label="Figure 4, scrolls sideways on small screens"><img src="figures/soil.svg" width="960" height="420" loading="lazy" alt="Pipeline: a soil probe and a light sensor feed an ESP32, which sends four fields to ThingSpeak. The web page turns them into two charts, a warning and a water estimate. Demo mode replaces the hardware."></div>
+          <figcaption>Figure 4. From the plant to the page. The top left part is the original hardware, which is no longer connected. Demo mode sends simulated data down the same path.</figcaption>
+        </figure>
+        <div class="links"><a class="button main" href="https://sagarkatakwar.github.io/soil-light-monitor/">Open live dashboard</a><a class="button" href="https://github.com/sagarkatakwar/soil-light-monitor">View code</a></div>
+      </article>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <p>I started at SPCRC, IIIT Hyderabad as a research intern in 2024, and I'm now an MS student there. I have also worked on a digital twin for water motors, with PCB-based sensor nodes for predictive maintenance.</p>
+      <p>My BTech was in Industrial IoT, at St. Vincent Pallotti College in Nagpur.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <table class="skills">
+        <thead><tr><th scope="col">Area</th><th scope="col">What I use</th><th scope="col">Where you can see it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hardware</th><td>ESP32, GPS, GSM, soil, light and temperature sensors</td><td><a href="#bus">Bus tracker</a>, <a href="#lab">Lab monitor</a>, <a href="#soil">Soil and light</a></td></tr>
+          <tr><th scope="row">Models</th><td>Python, pandas, scikit-learn, Kalman filters</td><td><a href="#weather">Weather forecast</a>, <a href="#bus">Bus tracker</a></td></tr>
+          <tr><th scope="row">Apps and pages</th><td>Flutter, JavaScript</td><td><a href="#bus">Bus tracker</a>, <a href="#weather">Weather forecast</a>, <a href="#lab">Lab monitor</a>, <a href="#soil">Soil and light</a></td></tr>
+          <tr><th scope="row">Data services</th><td>Supabase, ThingSpeak</td><td><a href="#bus">Bus tracker</a>, <a href="#soil">Soil and light</a></td></tr>
+        </tbody>
+      </table>
+      <p>I also use Arduino, Raspberry Pi, C, EasyEDA, Power BI and Grafana. They aren't shown in the projects above.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="links" style="margin-top:0"><a class="button main" href="https://www.linkedin.com/in/sagarkatakwar">Message me on LinkedIn</a><a class="button" href="https://github.com/sagarkatakwar">GitHub</a></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Demos on this page use simulated data unless they say otherwise.</div></footer>
+</body>
+</html>

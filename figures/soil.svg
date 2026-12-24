@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Sensor pipeline</title>
+<desc>A soil probe and a light sensor feed an ESP32, which sets two warning flags and uploads four fields to ThingSpeak. The web page reads the last 20 entries and shows charts, a warning and a water estimate. In demo mode a simulator replaces the hardware.</desc>
+<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.8L7.4 4L0 7.2z" fill="#6e7781"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="96.0" y="24.0" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">Input</text>
+<text x="286.0" y="24.0" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">On the device</text>
+<text x="470.0" y="24.0" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">Data feed</text>
+<text x="640.0" y="24.0" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">Web page</text>
+<text x="853.0" y="24.0" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">Output</text>
+<rect x="8" y="36" width="380" height="236" rx="8" fill="none" stroke="#afb8c1"/>
+<text x="198.0" y="262.0" font-size="13.5" font-weight="400" fill="#57606a" text-anchor="middle">Original hardware, firmware not in this repo</text>
+<rect class="box" x="18" y="46" width="156" height="94" rx="6" fill="#dce9f9" stroke="#2f6fbf" stroke-width="1.4"/>
+<text x="96.0" y="66.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Soil moisture</text>
+<text x="96.0" y="85.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">FC-28 probe</text>
+<rect x="28" y="94" width="136" height="38" fill="#ffffff" stroke="#d0d7de"/>
+<path d="M32.0 118.0L38.7 117.7L45.5 117.8L52.2 118.1L58.9 118.6L65.7 118.2L72.4 118.6L79.2 107.0L85.9 107.5L92.6 107.5L99.4 108.3L106.1 107.7L112.8 108.0L119.6 108.6L126.3 108.8L133.1 108.8L139.8 109.0L146.5 109.5L153.3 109.5L160.0 109.7" fill="none" stroke="#2f6fbf" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M174.0 93.0L194.0 93.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect class="box" x="18" y="148" width="156" height="94" rx="6" fill="#dce9f9" stroke="#2f6fbf" stroke-width="1.4"/>
+<text x="96.0" y="168.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Light</text>
+<text x="96.0" y="187.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">LDR</text>
+<rect x="28" y="196" width="136" height="38" fill="#ffffff" stroke="#d0d7de"/>
+<path d="M32.0 229.9L38.7 227.4L45.5 224.1L52.2 222.6L58.9 220.6" fill="none" stroke="#2f6fbf" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M72.4 215.5L79.2 215.7L85.9 213.4L92.6 210.3L99.4 211.1L106.1 211.0L112.8 210.6L119.6 209.4L126.3 209.2L133.1 210.0L139.8 209.9L146.5 211.2" fill="none" stroke="#2f6fbf" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M174.0 195.0L194.0 195.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect class="box" x="196" y="46" width="180" height="196" rx="6" fill="#fde4cd" stroke="#c9621a" stroke-width="1.4"/>
+<text x="286.0" y="70.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">ESP32</text>
+<text x="286.0" y="89.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">reads both sensors,</text>
+<text x="286.0" y="108.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">sets two flags</text>
+<rect class="box" x="208" y="122" width="156" height="106" rx="6" fill="#ffffff" stroke="#afb8c1" stroke-width="1.4"/>
+<text x="286.0" y="151.5" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Warning logic</text>
+<text x="286.0" y="170.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">too much light?</text>
+<text x="286.0" y="189.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">overwatered?</text>
+<text x="286.0" y="208.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">1 or 0 for each</text>
+<path d="M376.0 144.0L404.0 144.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect class="box" x="406" y="46" width="128" height="196" rx="6" fill="#eceef1" stroke="#6e7781" stroke-width="1.4"/>
+<text x="470.0" y="92.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">ThingSpeak</text>
+<text x="470.0" y="111.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">field1  soil, %</text>
+<text x="470.0" y="130.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">field2  light, %</text>
+<text x="470.0" y="149.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">field3  light flag</text>
+<text x="470.0" y="168.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">field4  water flag</text>
+<text x="470.0" y="187.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">last 20 entries</text>
+<text x="470.0" y="206.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">20 × 4</text>
+<rect class="box" x="196" y="294" width="180" height="62" rx="6" fill="#dce9f9" stroke="#2f6fbf" stroke-width="1.4"/>
+<text x="286.0" y="320.5" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Demo mode</text>
+<text x="286.0" y="339.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">simulator.js, 20 × 4</text>
+<path d="M376.0 325.0L556.0 325.0L556.0 196.0L572.0 196.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M534.0 144.0L572.0 144.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect class="box" x="574" y="46" width="132" height="58" rx="6" fill="#eceef1" stroke="#6e7781" stroke-width="1.4"/>
+<text x="640.0" y="70.5" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Clean</text>
+<text x="640.0" y="89.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">missing = gap</text>
+<rect class="box" x="574" y="126" width="132" height="88" rx="6" fill="#eceef1" stroke="#6e7781" stroke-width="1.4"/>
+<text x="640.0" y="156.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Split</text>
+<text x="640.0" y="175.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">readings, last flags</text>
+<text x="640.0" y="194.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">and new entries</text>
+<rect class="box" x="574" y="236" width="132" height="78" rx="6" fill="#eceef1" stroke="#6e7781" stroke-width="1.4"/>
+<text x="640.0" y="261.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Count</text>
+<text x="640.0" y="280.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">each overwatering</text>
+<text x="640.0" y="299.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">once</text>
+<path d="M640.0 126.0L640.0 106.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M640.0 214.0L640.0 234.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect class="box" x="746" y="40" width="198" height="122" rx="6" fill="#d8efdd" stroke="#2b8a4b" stroke-width="1.4"/>
+<text x="845.0" y="60.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Two charts</text>
+<rect x="756" y="70" width="178" height="64" fill="#ffffff" stroke="#d0d7de"/>
+<path d="M762.0 110.7L770.7 110.3L779.5 110.4L788.2 111.0L796.9 111.7L805.7 111.1L814.4 111.9L823.2 91.5L831.9 92.4L840.6 92.4L849.4 93.8L858.1 92.8L866.8 93.3L875.6 94.3L884.3 94.7L893.1 94.7L901.8 94.9L910.5 95.8L919.3 95.8L928.0 96.3" fill="none" stroke="#2b8a4b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M762.0 128.2L770.7 123.8L779.5 118.0L788.2 115.3L796.9 111.7" fill="none" stroke="#8c959f" stroke-width="2" stroke-linejoin="round"/>
+<path d="M814.4 102.9L823.2 103.2L831.9 99.2L840.6 93.8L849.4 95.1L858.1 95.0L866.8 94.2L875.6 92.3L884.3 91.8L893.1 93.2L901.8 93.0L910.5 95.3" fill="none" stroke="#8c959f" stroke-width="2" stroke-linejoin="round"/>
+<path d="M770 148h16" stroke="#2b8a4b" stroke-width="2.4"/><path d="M850 148h16" stroke="#8c959f" stroke-width="2.4"/>
+<text x="792.0" y="153.0" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">Soil</text>
+<text x="872.0" y="153.0" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">Light</text>
+<path d="M706.0 75.0L744.0 75.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect class="box" x="746" y="180" width="198" height="56" rx="6" fill="#d8efdd" stroke="#2b8a4b" stroke-width="1.4"/>
+<text x="845.0" y="203.5" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Warning</text>
+<text x="845.0" y="222.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">too much light or water</text>
+<path d="M706.0 170.0L726.0 170.0L726.0 208.0L744.0 208.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect class="box" x="746" y="254" width="198" height="60" rx="6" fill="#d8efdd" stroke="#2b8a4b" stroke-width="1.4"/>
+<text x="845.0" y="279.5" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Water and CO₂</text>
+<text x="845.0" y="298.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">1 litre assumed each time</text>
+<path d="M706.0 284.0L744.0 284.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect x="16" y="393" width="20" height="13" rx="3" fill="#dce9f9" stroke="#2f6fbf"/>
+<text x="43.0" y="404.0" font-size="13.5" font-weight="400" fill="#57606a" text-anchor="start">Input</text>
+<rect x="104" y="393" width="20" height="13" rx="3" fill="#eceef1" stroke="#6e7781"/>
+<text x="131.0" y="404.0" font-size="13.5" font-weight="400" fill="#57606a" text-anchor="start">Processing</text>
+<rect x="227" y="393" width="20" height="13" rx="3" fill="#fde4cd" stroke="#c9621a"/>
+<text x="254.0" y="404.0" font-size="13.5" font-weight="400" fill="#57606a" text-anchor="start">Decision rule</text>
+<rect x="371" y="393" width="20" height="13" rx="3" fill="#d8efdd" stroke="#2b8a4b"/>
+<text x="398.0" y="404.0" font-size="13.5" font-weight="400" fill="#57606a" text-anchor="start">Output</text>
+<text x="944.0" y="404.0" font-size="13.5" font-weight="400" fill="#57606a" text-anchor="end">All pictures show simulated data</text>
+</svg>

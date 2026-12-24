@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Simulation pipeline</title>
+<desc>Outside air, equipment and the air conditioner drive a simulated room. One reading a minute goes to an alert rule and a time-to-limit estimate, which drive the alert cards and the live chart.</desc>
+<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.8L7.4 4L0 7.2z" fill="#6e7781"/></marker></defs>
+<rect width="960" height="410" fill="#ffffff"/>
+<text x="96.0" y="24.0" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">Simulated input</text>
+<text x="288.0" y="24.0" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">Room and readings</text>
+<text x="516.0" y="24.0" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">Decision rules</text>
+<text x="806.0" y="24.0" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">Output</text>
+<rect class="box" x="16" y="40" width="160" height="76" rx="6" fill="#dce9f9" stroke="#2f6fbf" stroke-width="1.4"/>
+<text x="96.0" y="64.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Outside air</text>
+<text x="96.0" y="83.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">25 to 35 °C,</text>
+<text x="96.0" y="102.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">warmest at 3 PM</text>
+<rect class="box" x="16" y="132" width="160" height="76" rx="6" fill="#dce9f9" stroke="#2f6fbf" stroke-width="1.4"/>
+<text x="96.0" y="156.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Equipment</text>
+<text x="96.0" y="175.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">adds 3 °C, or 12 °C</text>
+<text x="96.0" y="194.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">with the oven on</text>
+<rect class="box" x="16" y="224" width="160" height="76" rx="6" fill="#dce9f9" stroke="#2f6fbf" stroke-width="1.4"/>
+<text x="96.0" y="248.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Air conditioner</text>
+<text x="96.0" y="267.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">on above 24 °C,</text>
+<text x="96.0" y="286.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">off below 22 °C</text>
+<path d="M176.0 78.0L196.0 78.0L196.0 110.0L212.0 110.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M176.0 170.0L187.0 170.0L187.0 140.0L212.0 140.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M176.0 246.0L194.0 246.0L194.0 162.0L212.0 162.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M214.0 184.0L204.0 184.0L204.0 278.0L178.0 278.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect class="box" x="214" y="84" width="150" height="112" rx="6" fill="#eceef1" stroke="#6e7781" stroke-width="1.4"/>
+<text x="289.0" y="116.5" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Room</text>
+<text x="289.0" y="135.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">drifts to its target,</text>
+<text x="289.0" y="154.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">1/90 each minute,</text>
+<text x="289.0" y="173.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">1/60 when cooling</text>
+<path d="M289.0 196.0L289.0 222.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect class="box" x="214" y="224" width="150" height="76" rx="6" fill="#eceef1" stroke="#6e7781" stroke-width="1.4"/>
+<text x="289.0" y="248.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Reading</text>
+<text x="289.0" y="267.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">one each minute,</text>
+<text x="289.0" y="286.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">noise ±0.1 °C</text>
+<path d="M364.0 262.0L386.0 262.0L386.0 110.0L410.0 110.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<path d="M386.0 240.0L410.0 240.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect class="box" x="412" y="48" width="208" height="124" rx="6" fill="#fde4cd" stroke="#c9621a" stroke-width="1.4"/>
+<text x="516.0" y="86.5" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Alert rule</text>
+<text x="516.0" y="105.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">alert once above 28 °C</text>
+<text x="516.0" y="124.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">reset below 27.5 °C</text>
+<text x="516.0" y="143.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">the limit can be changed</text>
+<rect class="box" x="412" y="192" width="208" height="108" rx="6" fill="#fde4cd" stroke="#c9621a" stroke-width="1.4"/>
+<text x="516.0" y="222.5" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Time to the limit</text>
+<text x="516.0" y="241.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">rise over the last</text>
+<text x="516.0" y="260.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">10 minutes, carried on</text>
+<text x="516.0" y="279.5" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">in a straight line</text>
+<rect class="box" x="660" y="40" width="284" height="74" rx="6" fill="#d8efdd" stroke="#2b8a4b" stroke-width="1.4"/>
+<text x="802.0" y="63.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Alerts on the page</text>
+<text x="802.0" y="82.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">app, SMS and buzzer cards, event log</text>
+<text x="802.0" y="101.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">nothing is really sent</text>
+<path d="M620.0 77.0L658.0 77.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect class="box" x="660" y="130" width="284" height="226" rx="6" fill="#d8efdd" stroke="#2b8a4b" stroke-width="1.4"/>
+<text x="802.0" y="151.0" font-size="15.5" font-weight="700" fill="#1f2328" text-anchor="middle">Live chart and “how long is left”</text>
+<path d="M620.0 246.0L658.0 246.0" fill="none" stroke="#6e7781" stroke-width="1.4" marker-end="url(#tip)"/>
+<rect x="672" y="164" width="260" height="154" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="672" y="164" width="260" height="51.3" fill="#fbe3e1"/><path d="M672 215.3h260" stroke="#c0392b" stroke-dasharray="5 4"/>
+<path d="M672.0 278.2L673.1 276.9L674.2 275.6L675.3 274.4L676.4 271.8L677.4 271.8L678.5 270.5L679.6 268.0L680.7 268.0L681.8 266.7L682.9 269.2L684.0 270.5L685.1 271.8L686.1 274.4L687.2 275.6L688.3 278.2L689.4 280.8L690.5 282.1L691.6 283.4L692.7 285.9L693.8 288.5L694.8 288.5L695.9 291.0L697.0 292.3L698.1 289.8L699.2 288.5L700.3 287.2L701.4 285.9L702.5 285.9L703.5 283.4L704.6 282.1L705.7 280.8L706.8 279.5L707.9 278.2L709.0 276.9L710.1 274.4L711.2 273.1L712.3 270.5L713.3 269.2L714.4 268.0L715.5 266.7L716.6 264.1L717.7 268.0L718.8 269.2L719.9 271.8L721.0 274.4L722.0 275.6L723.1 276.9L724.2 279.5L725.3 282.1L726.4 283.4L727.5 287.2L728.6 288.5L729.7 288.5L730.7 292.3L731.8 292.3L732.9 291.0L734.0 289.8L735.1 285.9L736.2 285.9L737.3 283.4L738.4 282.1L739.4 282.1L740.5 279.5L741.6 278.2L742.7 275.6L743.8 274.4L744.9 271.8L746.0 270.5L747.1 269.2L748.2 266.7L749.2 268.0L750.3 265.4L751.4 262.8L752.5 261.5L753.6 261.5L754.7 260.2L755.8 257.7L756.9 256.4L757.9 255.1L759.0 252.5L760.1 252.5L761.2 251.3L762.3 248.7L763.4 248.7L764.5 246.1L765.6 246.1L766.6 243.6L767.7 243.6L768.8 241.0L769.9 239.7L771.0 238.4L772.1 238.4L773.2 237.1L774.3 235.9L775.3 233.3L776.4 232.0L777.5 232.0L778.6 230.7L779.7 230.7L780.8 229.5L781.9 225.6L783.0 224.3L784.1 224.3L785.1 224.3L786.2 221.8L787.3 220.5L788.4 220.5L789.5 219.2L790.6 216.6L791.7 216.6L792.8 215.3L793.8 214.0L794.9 214.0L796.0 214.0L797.1 211.5L798.2 210.2L799.3 210.2L800.4 207.6L801.5 208.9L802.5 207.6L803.6 206.4L804.7 203.8L805.8 205.1L806.9 202.5L808.0 202.5L809.1 201.2L810.2 198.6L811.2 199.9L812.3 198.6L813.4 196.1L814.5 196.1L815.6 197.4L816.7 194.8L817.8 193.5L818.9 193.5L819.9 192.2L821.0 189.7L822.1 189.7L823.2 191.0L824.3 187.1L825.4 188.4L826.5 185.8L827.6 187.1L828.7 185.8L829.7 184.5L830.8 184.5L831.9 183.2L833.0 182.0L834.1 180.7L835.2 184.5L836.3 189.7L837.4 191.0L838.4 196.1L839.5 197.4L840.6 202.5L841.7 205.1L842.8 208.9L843.9 211.5L845.0 215.3L846.1 216.6L847.1 221.8L848.2 224.3L849.3 225.6L850.4 228.2L851.5 230.7L852.6 234.6L853.7 237.1L854.8 239.7L855.8 243.6L856.9 243.6L858.0 247.4L859.1 248.7L860.2 252.5L861.3 255.1L862.4 256.4L863.5 260.2L864.6 261.5L865.6 262.8L866.7 265.4L867.8 268.0L868.9 270.5L870.0 271.8L871.1 274.4L872.2 276.9L873.3 278.2L874.3 279.5L875.4 280.8L876.5 283.4L877.6 285.9L878.7 288.5L879.8 289.8L880.9 291.0L882.0 292.3L883.0 291.0L884.1 288.5L885.2 285.9L886.3 284.6L887.4 282.1L888.5 280.8L889.6 278.2L890.7 278.2L891.7 275.6L892.8 271.8L893.9 270.5L895.0 270.5L896.1 266.7L897.2 265.4L898.3 266.7L899.4 269.2L900.5 273.1L901.5 274.4L902.6 276.9L903.7 276.9L904.8 280.8L905.9 283.4L907.0 283.4L908.1 285.9L909.2 287.2L910.2 288.5L911.3 289.8L912.4 292.3L913.5 289.8L914.6 289.8L915.7 285.9L916.8 284.6L917.9 280.8L918.9 280.8L920.0 279.5L921.1 275.6L922.2 275.6L923.3 273.1L924.4 269.2L925.5 266.7L926.6 266.7L927.6 268.0L928.7 270.5L929.8 271.8L930.9 274.4L932.0 276.9" fill="none" stroke="#2b8a4b" stroke-width="2" stroke-linejoin="round"/>
+<text x="678.0" y="232.3" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">28 °C</text>
+<text x="678.0" y="312.0" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">20 °C</text>
+<circle cx="793.8" cy="214.0" r="4.5" fill="#ffffff" stroke="#1f2328" stroke-width="1.8"/>
+<text x="767.8" y="198.0" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">alert</text>
+<circle cx="848.2" cy="224.3" r="4.5" fill="#ffffff" stroke="#1f2328" stroke-width="1.8"/>
+<text x="876.2" y="236.3" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">reset</text>
+<text x="802.0" y="340.0" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">4 hours, AC off for 90 minutes</text>
+<rect class="box" x="16" y="316" width="348" height="40" rx="6" fill="#ffffff" stroke="#afb8c1" stroke-width="1.4"/>
+<text x="190.0" y="341.0" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">Original ESP32 and DHT node is not in this repo</text>
+<rect x="16" y="383" width="20" height="13" rx="3" fill="#dce9f9" stroke="#2f6fbf"/>
+<text x="43.0" y="394.0" font-size="13.5" font-weight="400" fill="#57606a" text-anchor="start">Input</text>
+<rect x="104" y="383" width="20" height="13" rx="3" fill="#eceef1" stroke="#6e7781"/>
+<text x="131.0" y="394.0" font-size="13.5" font-weight="400" fill="#57606a" text-anchor="start">Processing</text>
+<rect x="227" y="383" width="20" height="13" rx="3" fill="#fde4cd" stroke="#c9621a"/>
+<text x="254.0" y="394.0" font-size="13.5" font-weight="400" fill="#57606a" text-anchor="start">Decision rule</text>
+<rect x="371" y="383" width="20" height="13" rx="3" fill="#d8efdd" stroke="#2b8a4b"/>
+<text x="398.0" y="394.0" font-size="13.5" font-weight="400" fill="#57606a" text-anchor="start">Output</text>
+<text x="944.0" y="394.0" font-size="13.5" font-weight="400" fill="#57606a" text-anchor="end">All data is simulated</text>
+</svg>
