@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soil and light dashboard, by Sagar Katakwar</title>
+  <meta name="description" content="A plant sensor and its dashboard, and the unit mistake I found in it. Case study by Sagar Katakwar.">
+  <link rel="canonical" href="https://sagarkatakwar.github.io/work/soil.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Soil and light dashboard, by Sagar Katakwar">
+  <meta property="og:description" content="A plant sensor and its dashboard, and the unit mistake I found in it. Case study by Sagar Katakwar.">
+  <meta property="og:url" content="https://sagarkatakwar.github.io/work/soil.html">
+  <meta property="og:image" content="https://sagarkatakwar.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sagar Katakwar. I build sensor systems that keep working when the signal drops.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap">
+      <b><a href="../index.html">Sagar Katakwar</a></b>
+      <nav aria-label="Main">
+        <a href="../index.html#projects">Projects</a><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button type="button" id="jump-open" aria-haspopup="dialog" hidden>Jump to<kbd>Ctrl K</kbd></button>
+        <button type="button" id="theme" hidden>Dark</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="case-top" aria-label="Summary">
+      <a class="back" href="../index.html#projects">All projects</a>
+      <h1 style="view-transition-name:soil">Soil and light dashboard</h1>
+      <p>It tells you when a plant is getting too much water or too much light.</p>
+      <div class="links"><a class="button main" href="https://sagarkatakwar.github.io/soil-light-monitor/">Open live dashboard</a><a class="button" href="https://github.com/sagarkatakwar/soil-light-monitor">Read the code</a></div>
+    </section>
+    <div>
+      <section class="stop"><h2>Problem</h2><p>Overwatering is easy to do and hard to see. This sensor notices it, and the page estimates how much water was wasted.</p></section>
+      <section class="stop"><h2>My role</h2><p>This was a team project for a hackathon in April 2025. Later I cleaned up the page, added the demo mode and checked its numbers.</p></section>
+      <section class="stop"><h2>Solution</h2>
+        <ol class="steps"><li>A probe reads the soil and a light sensor reads the sun.</li><li>An ESP32 decides whether either is too high, and uploads four values.</li><li>The page charts them, shows warnings and estimates the water wasted.</li><li>A demo mode sends simulated readings down the same path, so the page still works without the hardware.</li></ol>
+        <figure class="plate"><div class="sheet" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens"><img src="../figures/soil.svg" width="960" height="420" loading="lazy" alt="Pipeline: a soil probe and a light sensor feed an ESP32, which sends four fields to ThingSpeak. The web page turns them into two charts, a warning and a water estimate. Demo mode replaces the hardware."></div><figcaption>From the plant to the page. The hardware part is no longer connected.</figcaption></figure>
+      </section>
+      <section class="stop"><h2>Result</h2><p><strong class="big">1000 times</strong></p><p>That is how far off the first CO<sub>2</sub> estimate was. It used a number for a cubic metre of water as if it were for a litre. It also counted wasted water as saved. I found both and fixed them.</p><p>I have no accuracy numbers for the sensors, because the hardware is gone.</p>
+        <figure class="shots"><div><img src="../images/soil-demo.webp" width="1114" height="898" style="width:640px" loading="lazy" alt="The dashboard in demo mode, with one chart for soil moisture and one for light."></div><figcaption>The dashboard in demo mode, with simulated data.</figcaption></figure>
+      </section>
+      <section class="stop"><h2>Next stop</h2><p><a href="bus.html">College bus tracker</a></p></section>
+    </div>
+  </main>
+
+  <footer><div class="wrap">Demos use simulated data unless they say otherwise. Bus route from OpenStreetMap contributors.</div></footer>
+  <dialog id="jump" aria-label="Jump to">
+    <input id="jump-box" type="text" role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list" aria-label="Search this site" placeholder="Where to?" autocomplete="off" spellcheck="false">
+    <ul id="jump-list" role="listbox" aria-label="Places"></ul>
+    <p id="jump-none" role="status" hidden>Nothing here by that name.</p>
+  </dialog>
+  <script type="application/json" id="places">[["Projects", "Section", "#projects"], ["About me", "Section", "#about"], ["Skills", "Section", "#skills"], ["Experience", "Section", "#experience"], ["Contact", "Section", "#contact"], ["College bus tracker", "Case study", "work/bus.html"], ["London temperature forecast", "Case study", "work/weather.html"], ["Lab temperature monitor", "Case study", "work/lab.html"], ["Soil and light dashboard", "Case study", "work/soil.html"], ["College bus tracker", "Demo", "https://sagarkatakwar.github.io/college-bus-tracker/"], ["London temperature forecast", "Results", "https://sagarkatakwar.github.io/london-weather-prediction/"], ["Lab temperature monitor", "Demo", "https://sagarkatakwar.github.io/lab-temperature-monitor/"], ["Soil and light dashboard", "Demo", "https://sagarkatakwar.github.io/soil-light-monitor/"], ["College bus tracker", "Code", "https://github.com/sagarkatakwar/college-bus-tracker"], ["London temperature forecast", "Code", "https://github.com/sagarkatakwar/london-weather-prediction"], ["Lab temperature monitor", "Code", "https://github.com/sagarkatakwar/lab-temperature-monitor"], ["Soil and light dashboard", "Code", "https://github.com/sagarkatakwar/soil-light-monitor"], ["LinkedIn", "Link", "https://www.linkedin.com/in/sagarkatakwar"], ["GitHub", "Link", "https://github.com/sagarkatakwar"], ["Email me", "Contact", "mailto:sagarskatakwar@gmail.com"]]</script>
+</body>
+</html>
