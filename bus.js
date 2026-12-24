@@ -63,7 +63,7 @@ class Filter {
   at(t) {
     const f = Object.assign(new Filter(this.route), this);
     if (t > f.t) f.advance(t);
-    return { along: f.s, error: Math.sqrt(f.pss), quiet: t - this.lastGps };
+    return { along: f.s, error: Math.sqrt(f.pss), quiet: Math.max(0, t - this.lastGps) };
   }
 
   advance(t) {
@@ -184,7 +184,8 @@ function startMap(map) {
     cut.textContent = on ? "Bring GPS back" : "Cut the GPS";
     if (on) document.documentElement.dataset.gps = "lost"; else delete document.documentElement.dataset.gps;
     if (on) {
-      if (calm) for (let i = 0; i < 60; i++) tick();
+      // The drawing runs up to a second behind the ride, so move on once before measuring the gap.
+      for (let i = 0; i < (calm ? 61 : 1); i++) tick();
       draw();
       news.textContent = calm ? say.textContent : "GPS is off. The filter is estimating where the bus is.";
     } else {
